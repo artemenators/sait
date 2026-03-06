@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>музыка под настроение</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #0c0f15;  
+            color: #e9edf5;
+            line-height: 1.5;
+        }
+
+        :root {
+            --primary: #3b82f6;        
+            --primary-deep: #2563eb;
+            --secondary: #f87171;       
+            --tertiary: #4ade80;        
+            --bg-dark: #0f1219;
+            --card-bg: #1e2430;
+            --card-bg-hover: #2a3140;
+            --text-light: #f0f4fe;
+            --text-muted: #a6b3cc;
+            --border-dark: #2e3748;
+            --glow: rgba(59,130,246,0.2);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: white;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 0.25rem;
+        }
+        .logo span {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-left: 1rem;
+            background: #2a3142;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #3f4a5e;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            font-weight: 500;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #ccd9f0;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 5rem;
+            background: var(--card-bg);
+            border-radius: 2.5rem;
+            padding: 3rem;
+            border: 1px solid var(--border-dark);
+            box-shadow: 0 20px 35px -10px black;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            background: linear-gradient(to right, white, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin: 1.5rem 0 2rem;
+            max-width: 90%;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 8px 18px rgba(59,130,246,0.3);
+        }
+        .btn:hover {
+            background: var(--primary-deep);
+            transform: scale(1.02);
+        }
+        .btn.secondary {
+            background: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            box-shadow: none;
+        }
+        .btn.secondary:hover {
+            background: rgba(248,113,113,0.1);
+        }
+        .hero-right {
+            background: #1a212e;
+            border-radius: 2rem;
+            padding: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            border: 1px solid #334155;
+        }
+        .vinyl-icon {
+            width: 90px; height: 90px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--glow);
+            position: relative;
+        }
+        .vinyl-icon::after {
+            content: "♫";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3rem;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2rem;
+            border-left: 8px solid var(--secondary);
+            padding-left: 1.5rem;
+        }
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0 4rem;
+        }
+        .mood-card {
+            background: var(--card-bg);
+            padding: 2rem 0.5rem;
+            border-radius: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-dark);
+            transition: 0.2s;
+        }
+        .mood-card:hover {
+            background: var(--card-bg-hover);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -10px #030712;
+        }
+        .mood-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+            filter: drop-shadow(0 4px 4px black);
+        }
+        .mood-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+        }
+        .mood-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .feature-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background: var(--card-bg);
+            border-radius: 2.5rem;
+            padding: 3rem;
+            margin: 4rem 0;
+            border: 1px solid #2a3442;
+        }
+        .feature-block h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+        }
+        .feature-block .tag {
+            color: var(--secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .feature-img-placeholder {
+            background: linear-gradient(135deg, #1e2a3a, #0f1a24);
+            border-radius: 2rem;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 5rem;
+            border: 1px solid #3e4c5f;
+            box-shadow: inset 0 0 20px #00000066;
+        }
+
+        .sponsors {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 3rem;
+            background: #131a24;
+            border-radius: 3rem;
+            border: 1px solid #2c3748;
+        }
+        .sponsor-logos {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #9fb0d1;
+            flex-wrap: wrap;
+        }
+        .sponsor-logos span {
+            background: #1f2a38;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            color: #d2e0ff;
+            border: 1px solid #3a4a60;
+        }
+
+        /* ----- тарифы (планы) ----- */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 5rem;
+        }
+        .plan-card {
+            background: var(--card-bg);
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            border: 1px solid #2f3c4f;
+            transition: 0.2s;
+        }
+        .plan-card:hover {
+            border-color: var(--tertiary);
+            box-shadow: 0 20px 25px -12px #0b0f17;
+        }
+        .plan-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        .plan-card .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+        .plan-tag {
+            background: var(--tertiary);
+            color: black;
+            font-weight: 600;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        .testimonial-card {
+            background: #1b2330;
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 1px solid #314159;
+            box-shadow: 0 10px 15px -10px #04060a;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            margin: 1.5rem 0 1rem;
+            color: #e0e7ff;
+        }
+        .author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .author span {
+            color: #8899bb;
+            font-weight: 400;
+        }
+
+        .cta-today {
+            background: linear-gradient(145deg, #16212e, #0b121b);
+            border-radius: 3rem;
+            padding: 4rem 3rem;
+            text-align: center;
+            margin: 4rem 0;
+            border: 1px solid #2a3a50;
+        }
+        .cta-today h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 4px 12px var(--glow);
+        }
+        .cta-today .btn {
+            background: var(--secondary);
+            box-shadow: 0 8px 18px rgba(248,113,113,0.3);
+            font-size: 1.2rem;
+            padding: 1rem 3rem;
+            margin-top: 2rem;
+        }
+        .cta-today .btn:hover {
+            background: #ef4444;
+        }
+
+        .footer {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid #263241;
+        }
+        .footer-col p, .footer-col a {
+            color: #a0b3d1;
+            text-decoration: none;
+        }
+        .footer-col h4 {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 0.8rem;
+        }
+        .footer-col a:hover {
+            color: var(--primary);
+        }
+        .btn-small {
+            background: var(--tertiary);
+            color: black;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        hr {
+            border: 1px solid #263241;
+            margin: 2rem 0;
+        }
+
+
+        @media (max-width: 900px) {
+            .hero, .feature-block, .testimonials, .footer {
+                grid-template-columns: 1fr;
+            }
+            .mood-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="logo-area">
+            <div class="logo">Водомуза<span>музыка для настроения</span></div>
+            <div class="nav-links">
+                <a href="#">Настроения</a>
+                <a href="#">Тарифы</a>
+                <a href="#">Расширения</a>
+                <a href="#">Контакты</a>
+            </div>
+        </div>
+
+        <div class="hero">
+            <div>
+                <h1>Найди ритм, поймай фокус</h1>
+                <p>Персональные плейлисты под твоё настроение. Помогаем командам работать продуктивнее с помощью музыки.</p>
+                <a href="#" class="btn">Попробовать бесплатно →</a>
+            </div>
+            <div class="hero-right">
+                <div class="vinyl-icon"></div>
+                <div style="background: var(--secondary); width: 70px; height: 70px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;">♪</div>
+                <div style="background: var(--tertiary); width: 80px; height: 80px; border-radius: 40px; opacity: 0.7;"></div>
+            </div>
+        </div>
+
+        <h2 class="section-title">🎵 Выбери своё настроение</h2>
+        <div class="mood-grid">
+            <div class="mood-card"><div class="mood-emoji">😌</div><h3>Спокойная</h3><p>Lofi, ambient, джаз</p></div>
+            <div class="mood-card"><div class="mood-emoji">🔥</div><h3>Фокусированая</h3><p>Инструментал, электроника</p></div>
+            <div class="mood-card"><div class="mood-emoji">🏃</div><h3>Энергичная</h3><p>Rock, house, метроном</p></div>
+            <div class="mood-card"><div class="mood-emoji">😢</div><h3>Грустная</h3><p>Акустика, инди</p></div>
+        </div>
+
+        <div class="feature-block">
+            <div>
+                <div class="tag">👥 общий доступ</div>
+                <h2>Слушайте и работайте вместе</h2>
+                <p style="margin: 1rem 0 2rem;">Делитесь плейлистами с друзьями, ставьте реакции и создавайте свои собственные плейлисты.</p>
+                <a href="#" class="btn secondary">Попробовать сессию →</a>
+            </div>
+            <div class="feature-img-placeholder">🎧🤝</div>
+        </div>
+
+        <div class="sponsors">
+            <h3 style="color: white; margin-bottom: 2rem;">Наши партнёры</h3>
+            <div class="sponsor-logos">
+                <span>Microsoft</span>
+                <span>Сухарики 3 корочки</span>
+                <span>Google</span>
+            </div>
+        </div>
+
+        <h2 class="section-title">Выбери свой план</h2>
+        <div class="plans-grid">
+            <div class="plan-card"><span class="plan-tag">free</span><h3>Нищий</h3><div class="price">0 ₽<small>/мес</small></div><p>Плейлисты по настроению, реклама</p></div>
+            <div class="plan-card"><span class="plan-tag" style="background: var(--primary);">личный</span><h3>Обычный</h3><div class="price">199 ₽<small>/мес</small></div><p>Без рекламы, офлайн</p></div>
+            <div class="plan-card"><span class="plan-tag" style="background: var(--secondary);">команда</span><h3>VIP</h3><div class="price">990 ₽<small>/мес</small></div><p>Общие плейлисты, админка</p></div>
+            <div class="plan-card"><span class="plan-tag">премиум</span><h3>Хороший</h3><div class="price">299 ₽<small>/мес</small></div><p>Hi‑Fi звук, эксклюзивы</p></div>
+            <div class="plan-card"><span class="plan-tag" style="background: var(--tertiary);">продвинутый</span><h3>Крутой</h3><div class="price">499 ₽<small>/мес</small></div><p>Аналитика + API доступ</p></div>
+        </div>
+
+        <h2 class="section-title">Отзывы</h2>
+        <div class="testimonials">
+            <div class="testimonial-card">
+                <p>«Музыкальные подборки сайта реально помогают войти в поток. Пользуемся всей командой».</p>
+                <div class="author">Олег Ш. <span>· project manager</span></div>
+            </div>
+            <div class="testimonial-card">
+                <p>«Зашла на этот сайт чтобы получить бесплатную мегапачку сухариков 3 корочки»</p>
+                <div class="author">Катя М. <span>· HR lead</span></div>
+            </div>
+            <div class="testimonial-card">
+                <p>«Давно искал нормальные плейлисты для программирования. Тёмная тема — отдельный респект».</p>
+                <div class="author">Дмитрий К. <span>· backend dev</span></div>
+            </div>
+        </div>
+
+        <div class="cta-today">
+            <h2>Попробуй Водомузу сегодня</h2>
+            <p style="font-size: 1.3rem; color: #b3c6e0;">Три дня бесплатного доступа ко всем разделам.</p>
+            <a href="#" class="btn">Начать бесплатно →</a>
+            <p style="margin-top: 1.5rem;">Работаете большой командой? <a href="#" style="color: var(--secondary);">Свяжитесь с отделом продаж</a></p>
+        </div>
+
+        <div class="footer">
+            <div class="footer-col">
+                <div class="logo" style="font-size: 1.8rem;">Водомуза</div>
+                <p>Корпоративные решения для управления музыкой и продуктивностью.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Продукт</h4>
+                <ul>
+                    <li><a href="#">Бизнес‑музыка</a></li>
+                    <li><a href="#">Интеграция с CRM</a></li>
+                    <li><a href="#">Управление проектами</a></li>
+                    <li><a href="#">Маркетинг</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#">Чат</a></li>
+                    <li><a href="#">Телефон и email</a></li>
+                    <li><a href="#">База знаний</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Попробуй сейчас</h4>
+                <p>Бесплатный триал — без ограничений.</p>
+                <a href="#" class="btn-small">Регистрация</a>
+                <p style="margin-top: 1.5rem;">USA: +1 · EU: +44</p>
+            </div>
+        </div>
+        <hr>
+        <p style="text-align: center; color: #7085a6;">Водомуза — музыкальная платформа. Тёмная тема с акцентами синий, красный, зелёный.</p>
+    </div>
+</body>
+</html>
